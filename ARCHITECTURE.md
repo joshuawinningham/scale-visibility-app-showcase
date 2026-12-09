@@ -1,4 +1,4 @@
-# Scale Visibility — architecture notes
+# ScaleVisibility — architecture notes
 
 These notes describe the real system as of September 2026 and are derived from the private codebase. Nothing here is aspirational. The companion marketing site at `www.scalevisibility.com` (with its six free single-purpose tools) is a separate Astro project and is out of scope here.
 
