@@ -52,6 +52,7 @@ I designed, built, deployed and operate Scale Visibility solo: product scope, th
 | PDF | puppeteer-core with a serverless Chromium build |
 | UI | Tailwind CSS v4, lucide icons, PWA manifest |
 | Hosting | Vercel, with separate dev and production Supabase projects and Stripe modes |
+| Testing and CI | Node's built-in test runner (106 unit tests), GitHub Actions |
 
 ## Why it's built this way
 
