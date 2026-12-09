@@ -1,4 +1,4 @@
-# Scale Visibility — architecture notes
+# ScaleVisibility — architecture notes
 
 These notes describe the real system as of September 2026 and are derived from the private codebase. Nothing here is aspirational. The companion marketing site at `www.scalevisibility.com` (with its six free single-purpose tools) is a separate Astro project and is out of scope here.
 
@@ -181,7 +181,8 @@ The PDF route validates the id, renders the report under the caller's RLS sessio
 - **Hosting**: Vercel with automatic deploys from `main`. Preview deployments point at a development Supabase project and Stripe test mode; production points at the production project and live Stripe. Inngest Cloud is attached through the Vercel integration; crons are Inngest crons, not Vercel crons.
 - **Configuration**: environment variables for the Supabase URL, publishable key and service-role key; the Postgres URLs; API keys for Anthropic, OpenAI, Gemini and (optionally) Perplexity and PageSpeed; Inngest keys; Stripe secret, webhook secret and the monitoring price id; Resend key and from-address; the Slack webhook; the monthly LLM cost ceiling; an optional Google Ads conversion label; and a local Chrome path for PDF development.
 - **Observability**: Slack pings for free-score runs, purchases, refunds, subscription lifecycle, alerts, dead surfaces, per-run spend and budget skips; a month-to-date spend CLI; Google Analytics 4 loaded only in production. There is no third-party error tracker.
-- **Testing**: about 67 pure unit tests with Node's built-in test runner covering crawl ranking, entity matching, accuracy guards, the sanity gate, speed cost and workup sequencing, each pinned to a past bug. Manual smoke scripts exercise the audit, teaser, citation and accuracy paths against real APIs. Vercel's build (TypeScript strict, ESLint) is the merge gate; there is no separate CI pipeline.
+- **Testing**: 106 pure unit tests (as of December 2026) with Node's built-in test runner covering crawl ranking, entity matching, accuracy guards, the sanity gate, speed cost, workup sequencing, the free-tier limits, teaser scope and the per-model Gemini settings, most of them pinned to a past bug. Manual smoke scripts exercise the audit, teaser, citation and accuracy paths against real APIs.
+- **CI** (added December 2026): a GitHub Actions workflow runs ESLint, the TypeScript check, the unit tests and a production build on every pull request and every push to `main`. It uses no secrets, so the paid smoke scripts stay manual. Vercel still builds and deploys on its own.
 - **Local development**: the Next.js dev server plus the Inngest dev server pointed at the local `/api/inngest` endpoint.
 - **Search posture**: the app subdomain is `noindex`, and `robots.txt` disallows everything except social link unfurlers.
 
@@ -200,3 +201,4 @@ The PDF route validates the id, renders the report under the caller's RLS sessio
 | 2026-09-09 | Server-rendered PDF route on serverless Chromium; local versus national buyer scope |
 | 2026-09-11 | Aliases and proper-noun guard for entity matching; stricter accuracy judge |
 | 2026-09-14 | Self-serve storefront switched off behind a feature flag |
+| 2026-12-09 | GitHub Actions CI: lint, type check, unit tests and build on every pull request and push to `main` |

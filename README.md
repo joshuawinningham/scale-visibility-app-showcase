@@ -1,14 +1,14 @@
-# Scale Visibility — AI search readiness platform
+# ScaleVisibility — AI search readiness platform
 
 **Live app:** https://app.scalevisibility.com/
 **Companion site and free tools:** https://www.scalevisibility.com/
 **Built and operated by:** [Joshua Winningham](https://www.joshwinningham.com)
 
-> The source code for Scale Visibility is private. This repository is a public showcase: a product overview, [architecture notes](ARCHITECTURE.md) derived from the real codebase, and [screenshots](screenshots/) of the live product. A code walkthrough is available on request via https://www.joshwinningham.com/#contact.
+> The source code for ScaleVisibility is private. This repository is a public showcase: a product overview, [architecture notes](ARCHITECTURE.md) derived from the real codebase, and [screenshots](screenshots/) of the live product. A code walkthrough is available on request via https://www.joshwinningham.com/#contact.
 
 ## What it does
 
-Scale Visibility answers one question for a business website: **is it ready to be found and cited by AI search?** Paste a URL and the app crawls the site, runs a deterministic readiness audit, scores it 0–100, and generates paste-ready fixes. Signed-in workspaces go further: they test whether ChatGPT, Claude, Gemini and Perplexity actually name the business for buyer-intent queries, check whether those assistants state the business's facts correctly, benchmark the site against up to three competitors, and monitor everything on a schedule with alert emails.
+ScaleVisibility answers one question for a business website: **is it ready to be found and cited by AI search?** Paste a URL and the app crawls the site, runs a deterministic readiness audit, scores it 0–100, and generates paste-ready fixes. Signed-in workspaces go further: they test whether ChatGPT, Claude, Gemini and Perplexity actually name the business for buyer-intent queries, check whether those assistants state the business's facts correctly, benchmark the site against up to three competitors, and monitor everything on a schedule with alert emails.
 
 Two engines sit underneath:
 
@@ -23,7 +23,7 @@ Two engines sit underneath:
 
 ## My role
 
-I designed, built, deployed and operate Scale Visibility solo: product scope, the audit and citation engines, the multi-tenant data model and row-level security, Stripe billing, Inngest background workflows, transactional email, PDF export, hosting and day-to-day operations. The app has been in continuous development since late May 2026 (about 225 commits through September 2026).
+I designed, built, deployed and operate ScaleVisibility solo: product scope, the audit and citation engines, the multi-tenant data model and row-level security, Stripe billing, Inngest background workflows, transactional email, PDF export, hosting and day-to-day operations. The app has been in continuous development since late May 2026 (about 225 commits through September 2026).
 
 ## Key features
 
@@ -52,6 +52,7 @@ I designed, built, deployed and operate Scale Visibility solo: product scope, th
 | PDF | puppeteer-core with a serverless Chromium build |
 | UI | Tailwind CSS v4, lucide icons, PWA manifest |
 | Hosting | Vercel, with separate dev and production Supabase projects and Stripe modes |
+| Testing and CI | Node's built-in test runner (106 unit tests), GitHub Actions |
 
 ## Why it's built this way
 
