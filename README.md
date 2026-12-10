@@ -74,6 +74,10 @@ Captured from the live app on my own workspace for scalevisibility.com (the app 
 | ![Audit findings and pages crawled](screenshots/03-audit-findings.png) | ![AI citation check](screenshots/04-citation-check.png) |
 | ![Citation matrix by query and surface](screenshots/05-citation-matrix.png) | ![Share of voice trend and monitoring](screenshots/06-share-of-voice-monitoring.png) |
 
+## Code sample: phone extractor
+
+[`code-samples/phone-extractor/`](code-samples/phone-extractor/) holds one module copied from the private app, with its regression tests. The pre-delivery report check uses it to see whether a phone number an AI assistant gave for a business actually appears on that business's own site. The first version stripped every separator from the raw HTML and read 10-digit runs, which glued unrelated element ids together and returned 454 "phone numbers" for one real WordPress site. The fix reads `tel:` links plus the visible page text only, using the same separator-aware pattern as the rest of the engine, and the tests pin that behaviour. Run them with `npm test` (Node 22.18 or later, no dependencies); GitHub Actions runs them on every push.
+
 ## Source and walkthrough
 
 The production repository is private because it contains the audit engine, prompt sets, billing and customer data paths. I am happy to walk through the code, the data model and the Inngest workflows on a call: **https://www.joshwinningham.com/#contact**.

@@ -1,0 +1,12 @@
+{
+  "name": "scale-visibility-app-showcase",
+  "private": true,
+  "type": "module",
+  "description": "Public code samples from the private ScaleVisibility app",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test \"code-samples/**/*.test.ts\""
+  }
+}
